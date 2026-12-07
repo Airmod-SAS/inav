@@ -85,11 +85,19 @@
 #define SPI1_MISO_PIN           PA6
 #define SPI1_MOSI_PIN           PA7
 
+// The board is fitted with either an LSM6DSK320X or an ICM-42688-P on the
+// same chip select: both are registered and the IMU is detected at boot.
 // LSM6DSK320X, handled by the LSM6DXX driver
 #define USE_IMU_LSM6DXX
 #define IMU_LSM6DXX_ALIGN       CW180_DEG
 #define LSM6DXX_CS_PIN          PA4
 #define LSM6DXX_SPI_BUS         BUS_SPI1
+
+// ICM-42688-P, handled by the ICM42605 driver
+#define USE_IMU_ICM42605
+#define IMU_ICM42688_ALIGN      CW180_DEG
+#define ICM42688_CS_PIN         PA4
+#define ICM42688_SPI_BUS        BUS_SPI1
 
 // *************** I2C(Baro & I2C) **************************
 #define USE_I2C
